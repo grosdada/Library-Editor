@@ -1,7 +1,7 @@
 {
- "version": "1.3.125",
- "date": "2026-11-16",
- "notes": "Mute a block with a right-click: it stays on the timeline, dimmed with a red cross, and is not shown, not heard and not exported.",
+ "version": "1.3.126",
+ "date": "2026-12-16",
+ "notes": "Sequence editor: full screen and collapsible panels, gaps shown with their length, close or fill a gap, Slip tool (Y), Shift+Delete, Magnet.",
  "genres": {
   "films": {
    "fichiers": {
@@ -45,7 +45,7 @@
     },
     "_app/app.html": {
      "depot": "template/_app/app.html",
-     "sha256": "b719e87a1061af1c11c7f556f1569fe7065722b50325795eee51f7a14aedd93a",
+     "sha256": "bc0ee0ae58840a5de6d5ab3255f018cafceeb946c89545c567289a448e27ec5c",
      "historique": [
       "bcaee501fc23d322034fee64afde7dff827884ddb7139dd4c370ed07d4fc2410",
       "5fdf04c279c4c900a3a202b2b3c5310bee53684a032f7c965e8f466684eae5d9",
@@ -174,7 +174,8 @@
       "5b3649aabb441ee0ceeb807dfb804963a9862fdbf07df3dba64359a53a957013",
       "f66ed471890bd57f8f8baea7cad05d32153f4322de40aa21dd0e62aed8064597",
       "ae9e7d994819aa91a1f755d50c98364316dfe18de9f434a6e7e18076f2c28fed",
-      "1d609102a859c7c97dfcc9c5c78a770dceab3c671885ecd214ac64a83eed522a"
+      "1d609102a859c7c97dfcc9c5c78a770dceab3c671885ecd214ac64a83eed522a",
+      "b719e87a1061af1c11c7f556f1569fe7065722b50325795eee51f7a14aedd93a"
      ]
     },
     "_app/_maj.py": {
@@ -414,11 +415,11 @@
    }
   }
  },
- "commit": "72761d3d74686d0d7575f3869846acc3960b3295",
+ "commit": "3cf54dede213e80ac758b8913ce70c6941836224",
  "installeur": {
-  "version": "1.3.125",
-  "url": "https://github.com/grosdada/Library-Editor/releases/download/v1.3.125/Library-Editor-1.3.125.zip",
-  "octets": 38654301,
-  "sha256": "045a8afad1ddf56b260b58f6a62b7afabd5f9be02141c0f753a3a02a087896eb"
+  "version": "1.3.126",
+  "url": "https://github.com/grosdada/Library-Editor/releases/download/v1.3.126/Library-Editor-1.3.126.zip",
+  "octets": 38700427,
+  "sha256": "83e32f69fed5d9c418f73abe4aedffe7b7fb3ca393ef4e0cfa86840235e9311a"
  }
 }
