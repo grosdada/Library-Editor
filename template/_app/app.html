@@ -1113,6 +1113,62 @@ body.enligne #qui { display: flex; }
 #porte input { width: 100%; margin-bottom: 8px; }
 #porte .mal { color: #e2725b; font-size: 12px; min-height: 16px;
               margin: 2px 0 8px; }
+
+/* Video Director : outils d espace de travail (mode Sequence seulement) */
+#vdTools{display:none}
+body.edit #vdTools{display:flex;align-items:center;gap:6px;margin-left:auto}
+#vdFull{background:#ff754e;color:#260f08;border:none;font-weight:650}
+body.edit.vdDeckOff #grille,body.edit.vdDeckOff .rz[data-rz="moni"]{display:none!important}
+body.edit.vdRegOff:not(.regPop) :is(.colReg,.rz[data-rz="regl"]){display:none}
+.vdGaps{position:absolute;inset:0;pointer-events:none}
+.vdGap{position:absolute;inset-block:2px;box-sizing:border-box;overflow:hidden;
+ display:grid;place-items:center;white-space:nowrap;pointer-events:none;
+ border:1px dashed #aa9670;border-radius:4px;color:#ffe1ab;
+ background:repeating-linear-gradient(120deg,#cbb48924 0 3px,transparent 3px 7px);
+ font:600 12px/1.2 "Segoe UI",sans-serif;text-shadow:0 1px 3px #000}
+#lanes.vdDragging .vdGaps{visibility:hidden}
+body.edit .rz.horiz{touch-action:none}
+/* Slip tool (Y) and "Fill this gap" (1.3.126) */
+body.outilY .clip{cursor:ew-resize}
+body.outilY .clip :is(.poi,.bande,.att){display:none}
+.vdSlipRail{position:absolute;inset:50% 3px auto;height:min(19px,68%);transform:translateY(-50%);
+ background:#100e0cd9;border:1px solid #e8c07780;border-radius:4px;z-index:9;touch-action:none;display:none}
+body.outilY .vdSlipRail{display:block}
+.vdSlipRail div{position:absolute;inset-block:0;box-sizing:border-box;background:#da602fbc;
+ border-inline:2px solid #ffbd5b;min-width:4px}
+#vdSlipPeek{position:fixed;z-index:9300;background:#141311fa;color:#ffe2af;border:1px solid #967146;
+ display:grid;grid-template-columns:auto auto;gap:6px;padding:8px;box-shadow:0 5px 25px #000a;
+ border-radius:8px;pointer-events:none;text-align:center;font:12px/1.6 Consolas,monospace}
+#vdSlipPeek video{width:min(185px,39vw);height:min(104px,22vw);object-fit:contain;display:block;background:#080808}
+#vdSlipPeek .cap{grid-column:1/-1}
+#vdExcerpt{width:min(1000px,96vw);height:min(700px,94vh);padding:0;border:1px solid #625748;border-radius:12px;
+ background:#191918;color:var(--encre);box-shadow:0 18px 70px #000b;overflow:hidden}
+#vdExcerpt::backdrop{background:#060606bb}
+#vdExcerpt[open]{display:flex;flex-direction:column}
+#vdExcerpt.slip{width:min(760px,96vw)}
+#vdExcerpt [hidden]{display:none!important}
+#vdExcerpt .vxRow{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
+#vdExcerpt .vxEnd{margin-left:auto}
+#vdExcerpt .vxHead,#vdExcerpt .vxFoot{padding:10px 16px;flex-shrink:0;background:#22211f}
+#vxBody{display:flex;min-height:0;flex:1}
+#vxPicker{flex:0 0 32%;min-width:170px;display:flex;flex-direction:column;gap:8px;padding:12px;border-right:1px solid var(--trait)}
+#vxList{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+#vxList button{display:flex;flex-shrink:0;align-items:center;text-align:left;gap:9px;padding:5px;min-width:0}
+#vxList img,#vxList .sound{width:74px;height:44px;flex-shrink:0;object-fit:cover;background:#100f0e;display:grid;place-items:center}
+#vxList span.txt{min-width:0}
+#vxList b,#vxList small,#vxName{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vxList button[aria-pressed=true]{border-color:#ff8a58;background:#462f23}
+#vxStudio{display:flex;flex:1;min-width:0;flex-direction:column;padding:12px 16px;gap:10px;overflow:auto}
+#vxScreen{flex:1;min-height:80px;position:relative;background:#080808;border-radius:5px;overflow:hidden;color:var(--sourd);display:grid;place-items:center}
+#vxScreen video,#vxScreen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#vxTools{display:grid;gap:8px}
+#vxRail{position:relative;height:40px;border-radius:5px;border:1px solid #4d4942;background:#101010;cursor:crosshair;touch-action:none}
+#vxBand{position:absolute;inset-block:1px;border:1px solid #ffbd66;background:#c55428a6;cursor:grab;min-width:4px;box-sizing:border-box;border-radius:4px}
+#vxNeedle{position:absolute;inset-block:0;width:2px;background:#fff;pointer-events:none}
+#vxReadout{justify-content:space-between;font:12px Consolas,monospace;color:#f5ce92}
+#vxApply{background:var(--orange);color:#fff;font-weight:600}
+#vxApply:disabled{opacity:.45}
+@media(max-width:760px){#vxList img,#vxList .sound{display:none}}
 </style></head><body>
 <div id="porte"><div class="carte">
   <h3 id="porteTitre">Sign in</h3>
@@ -1164,6 +1220,15 @@ body.enligne #qui { display: flex; }
   <button id="bMaj" class="bureauSeul" hidden
     title="update this library's program from GitHub">Update</button>
   <select id="selEpisode" hidden title="go to another episode"></select>
+  <div id="vdTools">
+    <button id="vdDeck" aria-pressed="true" title="Show or fold the rushes browser">Browser</button>
+    <button id="vdInspector" aria-pressed="true" title="Show or fold the timeline settings">Settings</button>
+    <select id="vdLayout" aria-label="Editing layout" title="Share the height between the monitor and the timeline">
+      <option value="35">Balanced</option><option value="26">Big monitor</option>
+      <option value="62">Big timeline</option><option value="custom">Custom</option>
+    </select>
+    <button id="vdFull" aria-keyshortcuts="Shift+F" title="Whole editor full screen · Shift+F">⛶ Full screen editor</button>
+  </div>
 </header>
 
 <main>
@@ -1253,9 +1318,12 @@ here and change nothing to the files">My folders</button>
       class="jauge"></span><span class="txt">⚡ Cache</span></button>
     <button id="oV" class="outil on" title="Move (V) — with blocks selected, tap Ctrl alone or Ctrl+drag (Cmd+drag on Mac) to duplicate them">V ⟷</button>
     <button id="oC" class="outil" title="Cut (C)">C ✂</button>
+    <button id="oY" class="outil" title="Slip (Y): drag a block to show another part of its rush, same place, same length">Y ↔</button>
     <button id="oA" class="outil"
       title="Track select forward (A) — click and drag to shift everything after · Shift: this track only">A ⇥</button>
     <button id="bAjouter" class="outil">Add</button>
+    <button id="vdMagnet" class="outil" aria-pressed="false" title="Snap blocks, edges and drops to their neighbours · Shift inverts it while you drag">Magnet</button>
+    <button id="vdGaps" class="outil" aria-pressed="true" title="Show the length of the gaps between blocks · right-click a gap to close it">Gaps</button>
     <button id="bPisteV" class="outil" title="add a video track">+V</button>
     <button id="bPisteA" class="outil" title="add an audio track">+A</button>
     <button id="bPisteM" class="outil musique"
@@ -1660,12 +1728,18 @@ $$('.rz').forEach(el => {
     e.preventDefault();
     el.classList.add('actif');
     const vertical = el.classList.contains('horiz');
-    const dep = parseFloat(getComputedStyle(document.documentElement)
+    const dep = cle === 'footer' ? $('footer').offsetHeight : parseFloat(getComputedStyle(document.documentElement)
       .getPropertyValue(cfg.v)) || cfg.min;
     const p0 = vertical ? e.clientY : e.clientX;
     const bouger = ev => {
       const d = ((vertical ? ev.clientY : ev.clientX) - p0) * cfg.sens;
-      const val = Math.min(cfg.max, Math.max(cfg.min, dep + d));
+      const val = cle === 'footer' && document.body.classList.contains('edit')
+        ? Math.max(182, Math.min(innerHeight - 220, dep + d))
+        : Math.min(cfg.max, Math.max(cfg.min, dep + d));
+      if (cle === 'footer' && document.body.classList.contains('edit')) {
+        $('#vdLayout').value = 'custom';
+        pref.ecrire('vdLayout', 'custom');
+      }
       RACINE_CSS.setProperty(cfg.v, val + 'px');
       if (cle === 'footer' || cle === 'regl' || cle === 'entetes') majMinimap();
       if (typeof dimensionnerMoniteur === 'function') {
@@ -1677,12 +1751,16 @@ $$('.rz').forEach(el => {
       el.classList.remove('actif');
       window.removeEventListener('pointermove', bouger);
       window.removeEventListener('pointerup', lacher);
+      window.removeEventListener('pointercancel', lacher);
+      window.removeEventListener('blur', lacher);
       pref.ecrire(cle,
         getComputedStyle(document.documentElement).getPropertyValue(cfg.v).trim());
       majMinimap();
     };
     window.addEventListener('pointermove', bouger);
     window.addEventListener('pointerup', lacher);
+    window.addEventListener('pointercancel', lacher);
+    window.addEventListener('blur', lacher);
   });
 });
 
@@ -5419,6 +5497,7 @@ function blocClip(c) {
       '<div class="mqb" data-mqb="' + x.toFixed(4) + '" style="left:' +
       ((mqTemps(c, x) - c.t0) * PPS) + 'px" title="block marker ' + tc(mqTemps(c, x)) +
       ' — drag to move, double-click to remove"></div>').join('') +
+    vdRail(c) +
     '<div class="poi d' + (bordCoupe(c, 'd') ? ' coupe' : '') + '" data-poi="d"' +
       (bordCoupe(c, 'd') ? ' title="cut edge — the rush goes on after"' : '') + '></div></div>';
 }
@@ -5447,7 +5526,8 @@ function rendreLanes() {
   $('#lanes').innerHTML = pistesOrdonnees().map(p =>
     '<div class="lane ' + classePiste(p) + (p.lock ? ' verrou' : '') + '" data-piste="' + p.id +
     '" style="height:' + hauteurPiste(p) + 'px;--pc:' + couleurPiste(p) + '">' +
-    clipsDe(p.id).map(blocClip).join('') + '</div>').join('');
+    '<div class="vdGaps"></div>' + clipsDe(p.id).map(blocClip).join('') + '</div>').join('');
+  vdDrawGaps();
   dessinerOndes();
 }
 
@@ -6538,6 +6618,8 @@ function memoriser() {
 }
 function annulerMontage() {
   if (!HISTO.length) { dire('nothing to undo in the sequence'); return; }
+  if (typeof viderCache === 'function' && CACHE.pret) viderCache();
+  modifie = true;
   const s = JSON.parse(HISTO.pop());
   PISTES = s.PISTES; CLIPS = s.CLIPS;
   MARQUEURS = Array.isArray(s.MARQUEURS) ? s.MARQUEURS : [];
@@ -6954,7 +7036,7 @@ $('#lanes').addEventListener('pointerdown', e => {
       let dTl = (ev.clientX - x0 + auto.decalage()) / PPS;
       // Maj : le bord tire colle aux bords des autres blocs, a la tete, aux
       // reperes I/O et aux marqueurs (15/10).
-      if (ev.shiftKey) {
+      if (vdSnapOn(ev)) {
         const s0 = dep.find(s => s.c === c) || dep[0];
         const bord0 = cote === 'g' ? s0.t0 : s0.t0 + (s0.o - s0.e) / vAbs(c);
         const vise = bord0 + dTl;
@@ -7097,7 +7179,7 @@ $('#lanes').addEventListener('pointerdown', e => {
       if (fige) dire('Ctrl — same time, only the track changes');
     }
     let d = fige ? 0 : (ev.clientX - x0 + auto.decalage()) / PPS;
-    d = aimanterGroupe(dep, d, ignorer, ev.shiftKey && !fige);
+    d = aimanterGroupe(dep, d, ignorer, vdSnapOn(ev) && !fige);
     dep.forEach(s => {
       s.c.t0 = Math.max(0, s.t0 + d);
       const el2 = elClip(s.c.uid);
@@ -8305,6 +8387,8 @@ function setOutil(o) {
   outil = o;
   document.body.classList.toggle('outilC', o === 'C');
   document.body.classList.toggle('outilA', o === 'A');
+  document.body.classList.toggle('outilY', o === 'Y');
+  $('#oY').classList.toggle('on', o === 'Y');
   $('#oV').classList.toggle('on', o === 'V');
   $('#oC').classList.toggle('on', o === 'C');
   $('#oA').classList.toggle('on', o === 'A');
@@ -8312,6 +8396,7 @@ function setOutil(o) {
 $('#oV').onclick = () => setOutil('V');
 $('#oC').onclick = () => setOutil('C');
 $('#oA').onclick = () => setOutil('A');
+$('#oY').onclick = () => setOutil(outil === 'Y' ? 'V' : 'Y');
 $('#bVider').onclick = () => {
   if (!CLIPS.length) { dire('the timeline is already empty'); return; }
   if (!confirm('Clear the timeline?\n\n' + CLIPS.length +
@@ -9216,10 +9301,15 @@ $('#lanes').addEventListener('contextmenu', e => {
     // vide, et l onde ne se trouvait que sur le petit en-tete de gauche.
     const voie = e.target.closest('.lane');
     const p = voie && piste(voie.dataset.piste);
-    const contenu = p ? menuPiste(p) : '';
+    const tVide = (e.clientX - $('#tlContenu').getBoundingClientRect().left) / PPS;
+    const vide = p && vdGap(p.id, tVide);
+    const contenu = (vide ? '<div class="it" data-act="vdFill">⇥ Fill this gap with a rush…</div>' : '') +
+      (vide ? '<div class="it" data-act="vdGap">⇤ Close this gap · ' +
+      tc(vide.right - vide.left) + '</div>' : '') + (p ? menuPiste(p) : '');
     if (!contenu) return;
     e.preventDefault();
     menu.innerHTML = contenu;
+    menu.dataset.vdGapTime = String(tVide);
     menu.dataset.pisteId = p.id;
     menu.className = 'on';
     const rp = menu.getBoundingClientRect();
@@ -9362,6 +9452,9 @@ $('#lanes').addEventListener('contextmenu', e => {
     '<div class="it" data-act="coller">⎘ Paste here <span class="pousse" ' +
     'style="color:var(--sourd);font-size:10px">Ctrl+V</span></div>' +
     '<div class="it" data-act="reinit">↺ Reset settings</div>' +
+    (vdSlipInfo(c).error ? '' : '<div class="it" data-act="vdExtract">↔ Choose the extract…</div>') +
+    '<div class="it" data-act="vdDelete">✕ Delete and close the gap <span class="pousse" ' +
+    'style="color:var(--sourd);font-size:10px">Shift+Del</span></div>' +
     '<div class="it" data-act="supprimer">✕ Delete <span class="pousse" ' +
     'style="color:var(--sourd);font-size:10px">Suppr</span></div>' +
     // Un bloc de son : l onde de sa piste se demande d ici aussi.
@@ -9504,6 +9597,17 @@ menu.addEventListener('click', async e => {
   else if (a === 'remplacer') boiteRemplacer(+menu.dataset.uid);
   else if (a === 'annoter') boiteAnnotation(+menu.dataset.uid);
   else if (a === 'annot-suppr') supprimerAnnotations(+menu.dataset.uid);
+  else if (a === 'vdDelete') vdDelete();
+  else if (a === 'vdExtract') vdExcerpt({clip: parUid(+menu.dataset.uid)});
+  else if (a === 'vdFill') {
+    const id = menu.dataset.pisteId, vide = vdGap(id, +menu.dataset.vdGapTime);
+    if (vide) vdExcerpt({id, gap: vide});
+  }
+  else if (a === 'vdGap') {
+    const id = menu.dataset.pisteId, vide = vdGap(id, +menu.dataset.vdGapTime);
+    if (vide) vdCommit({...vdShift(id, vide.right, vide.left - vide.right),
+      label: 'gap closed · ' + tc(vide.right - vide.left)});
+  }
   else if (a === 'muter') muterBlocs(+menu.dataset.uid);
   else if (a === 'mixson') mixerSon();
   else if (a === 'duck') duckMusique();
@@ -9775,10 +9879,12 @@ function rendreReglages() {
       'Arrows ← →: frame by frame<br>' +
       'Arrows ↑ ↓: previous / next range<br>' +
       'I and O: in and out points,<br>draggable on the ruler<br>' +
-      'L: I/O loop · F: fullscreen<br>U: frames or seconds<br><br>' +
+      'L: I/O loop · F: monitor full screen<br>Shift+F: whole editor<br>U: frames or seconds<br><br>' +
       'Switching project saves<br>the current sequence by itself.<br><br>' +
       'Click-drag on empty space:<br>lasso selection.<br><br>' +
-      '<b style="color:var(--encre)">Shift held</b>: snapping,<br>' +
+      '<b style="color:var(--encre)">Shift held</b>: snapping<br>(or the reverse with the Magnet on),<br>' +
+      'Shift+Del: delete and close the gap,<br>right-click a gap: close or fill it,<br>' +
+      'Y: slip a block inside its rush<br>(arrows: 1 frame, Shift: 5),<br>' +
       'and lasso adds to the selection.<br>' +
       'Blocks, cut and playhead<br>snap to nearby edges.<br>' +
       'Right-click a block: colour,<br>speed, linking, renaming,<br>' +
@@ -13038,11 +13144,533 @@ function poserUnite(u) {
   $('#bUnite').textContent = (u === 'img' ? 'IMG' : 'SEC');
   $('#bUnite').classList.toggle('on', u === 'img');
   pref.ecrire('unite', u);
+  if (typeof vdDrawGaps === 'function') vdDrawGaps();
   majTete();
   const n = CLIPS.length;
   majEtatSauve();
 }
 $('#bUnite').onclick = () => poserUnite(unite === 'sec' ? 'img' : 'sec');
+
+// ===========================================================================
+// Video Director (Placenta) : espace de travail, vides, aimant, supprimer avec
+// raccord. Rien ici ne touche au rendu ni au format des sequences ; les
+// reglages sont des preferences locales, jamais ecrites dans la sequence.
+// ===========================================================================
+var vdPret = false; // hoistee : rendreLanes peut tourner avant ce bloc
+const vdOn = id => $(id).getAttribute('aria-pressed') === 'true';
+for (const id of ['#vdMagnet', '#vdGaps']) {
+  const b = $(id);
+  const set = on => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+  set(pref.lire(b.id, id === '#vdGaps' ? '1' : '0') === '1');
+  b.onclick = () => {
+    set(!vdOn(id));
+    pref.ecrire(b.id, vdOn(id) ? '1' : '0');
+    if (id === '#vdGaps') vdDrawGaps();
+    b.blur();
+  };
+}
+// Aimant eteint : Maj colle, comme avant. Aimant allume : Maj decolle.
+const vdSnapOn = e => vdOn('#vdMagnet') !== !!e.shiftKey;
+
+// Replier le navigateur de rushes / les reglages, repartir la hauteur.
+function vdRefresh() {
+  requestAnimationFrame(() => {
+    majMinimap(); majIO(); dimensionnerMoniteur(); dessiner();
+    if (ED_CLES) dessinerEdCles();
+  });
+}
+function vdToggler(id, cls) {
+  const b = $(id);
+  const set = show => {
+    document.body.classList.toggle(cls, !show);
+    b.setAttribute('aria-pressed', String(show));
+    b.classList.toggle('on', show);
+  };
+  set(pref.lire(cls, '0') !== '1');
+  b.onclick = () => {
+    set(document.body.classList.contains(cls));
+    pref.ecrire(cls, document.body.classList.contains(cls) ? '1' : '0');
+    vdRefresh();
+  };
+}
+vdToggler('#vdDeck', 'vdDeckOff');
+vdToggler('#vdInspector', 'vdRegOff');
+{
+  const layout = $('#vdLayout');
+  const apply = v => {
+    layout.value = v;
+    if (v !== 'custom') RACINE_CSS.setProperty('--hFooter', v + 'vh');
+  };
+  const saved = pref.lire('vdLayout', 'custom');
+  apply(['35', '26', '62', 'custom'].includes(saved) ? saved : 'custom');
+  layout.onchange = () => {
+    apply(layout.value); pref.ecrire('vdLayout', layout.value);
+    if (layout.value !== 'custom') pref.ecrire('footer', RACINE_CSS.getPropertyValue('--hFooter'));
+    layout.blur(); vdRefresh();
+  };
+  const split = $('.rz[data-rz="footer"]');
+  split.title = 'drag to share the height · double-click to rebalance';
+  split.ondblclick = () => { layout.value = '35'; layout.onchange(); };
+  const full = $('#vdFull');
+  full.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { dire('full screen refused by the browser', true); }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    full.textContent = document.fullscreenElement ? '⛶ Leave full screen' : '⛶ Full screen editor';
+    vdRefresh();
+  });
+}
+
+// ---- Outil Y : glisser dessous ----------------------------------------------
+// Le bloc ne bouge pas et ne change pas de duree : seules ses bornes e et o
+// glissent ensemble dans le rush. Le son lie suit du meme delta.
+function vdSlipInfo(c) {
+  if (!c) return {error: 'no block'};
+  const group = groupeLie(c);
+  let min = -Infinity, max = Infinity;
+  for (const x of group) {
+    if (verrouillee(x.piste)) return {error: 'track ' + x.piste + ' is locked · nothing changed'};
+    const f = PAR_ID[x.film];
+    if (estSynth(x) || estGel(x) || estImbrique(x) || !f || f.absent || f.image || !(f.s > 0))
+      return {error: 'slip works on video and sound blocks only'};
+    min = Math.max(min, -x.e);
+    max = Math.min(max, f.s - x.o);
+  }
+  return {group, min: Math.min(0, min), max: Math.max(0, max)};
+}
+function vdSlipApply(c, delta) {
+  const info = vdSlipInfo(c);
+  if (info.error) { dire(info.error, true); return false; }
+  delta = Math.min(info.max, Math.max(info.min, delta));
+  if (Math.abs(delta) < 1e-6) return false;
+  return vdCommit({moves: new Map(info.group.map(x => [x, {e: Math.max(0, x.e + delta), o: x.o + delta}])),
+    label: 'slipped · starts at ' + tc(Math.max(0, c.e + delta)) + ' in the rush'});
+}
+// Fleches : un pas = des images de la TIMELINE, donc x vitesse dans le rush.
+function vdSlipPas(images) {
+  const vus = new Set();
+  const moves = new Map();
+  let refus = '';
+  for (const c of CLIPS.filter(x => clipsSel.has(x.uid))) {
+    if (vus.has(c)) continue;
+    const info = vdSlipInfo(c);
+    if (info.error) { refus = info.error; continue; }
+    info.group.forEach(x => vus.add(x));
+    const d = Math.min(info.max, Math.max(info.min,
+      (c.rev ? -1 : 1) * images * vAbs(c) / (PROJET.fps || 25)));
+    if (Math.abs(d) < 1e-6) { refus = 'end of the rush'; continue; }
+    info.group.forEach(x => moves.set(x, {e: Math.max(0, x.e + d), o: x.o + d}));
+  }
+  if (!moves.size) { if (refus) dire(refus, true); return; }
+  vdCommit({moves});
+}
+function vdRail(c) {
+  if (!c || c.genre || estGel(c) || estImbrique(c)) return '';
+  const f = PAR_ID[c.film];
+  if (!f || f.absent || f.image || !(f.s > 0)) return '';
+  return '<div class="vdSlipRail"><div style="left:' + Math.max(0, 100 * c.e / f.s) + '%;width:' +
+    Math.min(100, 100 * (c.o - c.e) / f.s) + '%"></div></div>';
+}
+// Avec Y, un appui sur un bloc ne le deplace pas : il glisse son contenu.
+// Ecoute en capture, donc avant le geste ordinaire, qui n est pas touche.
+$('#lanes').addEventListener('pointerdown', e => {
+  if (outil !== 'Y' || e.button !== 0) return;
+  const el = e.target.closest('.clip');
+  if (!el) return;
+  const c = parUid(+el.dataset.uid);
+  if (!c) return;
+  e.preventDefault(); e.stopPropagation();
+  if (verrouillee(c.piste)) { direVerrou(c.piste); return; }
+  clipsSel = new Set(groupeLie(c).map(x => x.uid));
+  $$('#lanes .clip').forEach(x => x.classList.toggle('sel', clipsSel.has(+x.dataset.uid)));
+  rendreReglages();
+  const info = vdSlipInfo(c);
+  if (info.error) { dire(info.error, true); return; }
+  if (info.max - info.min < 1e-6) { dire('the whole rush is used · trim the block first'); return; }
+  pause(); pauseSource();
+  const f = PAR_ID[c.film], fps = PROJET.fps || 25, x0 = e.clientX, p = e.pointerId;
+  // Sur la reglette : la largeur vaut tout le rush, la fenetre suit la souris.
+  // Ailleurs sur le bloc : le contenu suit la souris a l echelle de la timeline.
+  const rail = e.target.closest('.vdSlipRail');
+  const scale = rail ? f.s / Math.max(1, rail.getBoundingClientRect().width)
+    : (c.rev ? 1 : -1) * vAbs(c) / PPS;
+  const boite = el.getBoundingClientRect();
+  const pop = document.createElement('div');
+  pop.id = 'vdSlipPeek';
+  const vids = [];
+  if (!f.son_seul && !estSon(piste(c.piste))) for (const nom of ['Start', 'End']) {
+    const cell = document.createElement('div'), v = document.createElement('video'),
+      cap = document.createElement('span');
+    v.muted = true; v.preload = 'auto'; v.playsInline = true;
+    cell.append(v, cap); pop.append(cell); vids.push({v, cap, nom});
+    v.src = urlMedia(f);
+  }
+  const msg = document.createElement('div');
+  msg.className = 'cap'; pop.append(msg);
+  (document.fullscreenElement || document.body).append(pop);
+  let delta = 0, raf = 0;
+  const ecoute = new AbortController(), opt = {capture: true, signal: ecoute.signal};
+  function peindre() {
+    raf = 0;
+    for (const x of info.group) {
+      const bande = elClip(x.uid)?.querySelector('.vdSlipRail div');
+      const fx = PAR_ID[x.film];
+      if (bande) bande.style.left = Math.max(0, 100 * (x.e + delta) / fx.s) + '%';
+    }
+    const debut = c.e + delta, finSrc = Math.max(debut, c.o + delta - vAbs(c) / fps);
+    vids.forEach((q, i) => {
+      const t = (c.rev ? !i : i) ? finSrc : debut;
+      q.cap.textContent = q.nom + '  ' + tc(Math.max(0, t));
+      if (q.v.readyState >= 1) q.v.currentTime = Math.max(0, t);
+    });
+    msg.textContent = tc(Math.max(0, debut)) + ' → ' + tc(Math.max(0, c.o + delta)) +
+      '  ·  same length';
+  }
+  vids.forEach(q => q.v.addEventListener('loadedmetadata', peindre, opt));
+  peindre();
+  pop.style.left = Math.max(4, Math.min(innerWidth - pop.offsetWidth - 5, x0 - pop.offsetWidth / 2)) + 'px';
+  pop.style.top = Math.max(4, boite.top > pop.offsetHeight + 14
+    ? boite.top - pop.offsetHeight - 8 : boite.bottom + 8) + 'px';
+  function finir(ok) {
+    ecoute.abort(); cancelAnimationFrame(raf);
+    for (const q of vids) { q.v.removeAttribute('src'); q.v.load(); }
+    pop.remove();
+    if (!ok || !vdSlipApply(c, delta)) rendreLanes();
+  }
+  addEventListener('pointermove', ev => {
+    if (ev.pointerId !== p) return;
+    const brut = Math.round((ev.clientX - x0) * scale * fps) / fps;
+    delta = Math.min(info.max, Math.max(info.min, brut));
+    if (!raf) raf = requestAnimationFrame(peindre);
+  }, opt);
+  addEventListener('pointerup', ev => { if (ev.pointerId === p) finir(true); }, opt);
+  addEventListener('pointercancel', ev => { if (ev.pointerId === p) finir(false); }, opt);
+  addEventListener('blur', ev => { if (ev.target === window) finir(false); }, opt);
+  addEventListener('keydown', ev => {
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if (ev.key === 'Escape') finir(false);
+  }, opt);
+}, true);
+
+// ---- Combler un vide, ou choisir l extrait d un bloc ------------------------
+// Une plage de longueur fixe glisse dans le rush. Rien ne bouge dans la
+// sequence avant la validation, et la validation fait une seule annulation.
+function vdExcerpt({clip, id, gap}) {
+  if ($('#vdExcerpt')) return;
+  if (!clip && !gap) return;
+  const slip = !!clip, fps = PROJET.fps || 25;
+  if (slip) id = clip.piste;
+  const voie = piste(id);
+  if (!voie || voie.lock) return direVerrou(id);
+  const info = slip ? vdSlipInfo(clip) : null;
+  if (info && info.error) return dire(info.error, true);
+  const duree = slip ? dur(clip) : gap.right - gap.left;
+  const longueur = slip ? clip.o - clip.e : duree;
+  if (!slip && duree < .04 - 1e-8) return dire('this gap is too short to hold a block', true);
+  const son = estSon(voie);
+  const etat = instantane(), session = CLIPS;
+  pause(); pauseSource(); fermerMenu();
+  const box = document.createElement('dialog');
+  box.id = 'vdExcerpt';
+  box.className = slip ? 'slip' : '';
+  box.innerHTML =
+    '<div class="vxHead vxRow"><strong>' + (slip ? 'Choose the extract' : 'Fill this gap with a rush') +
+    '</strong><span class="vxEnd">' + echapHtml(id) + ' · ' + Math.round(duree * fps) + ' fr · ' +
+    tc(duree) + '</span><button data-v="close" title="close without changing anything">✕</button></div>' +
+    '<div id="vxBody"><div id="vxPicker"' + (slip ? ' hidden' : '') + '>' +
+    '<input type="search" id="vxSearch" placeholder="name, folder or project…"><div id="vxList"></div></div>' +
+    '<div id="vxStudio"><b id="vxName">Pick a rush</b><div id="vxScreen"></div>' +
+    '<div id="vxTools" hidden><div id="vxReadout" class="vxRow"><span id="vxIn"></span>' +
+    '<span id="vxTotal"></span><span id="vxOut"></span></div>' +
+    '<div id="vxRail" tabindex="0"><div id="vxBand"></div><div id="vxNeedle"></div></div>' +
+    '<div class="vxRow"><button data-v="play" title="Space">▶ Loop</button>' +
+    '<button data-v="prev" title="left arrow">−1 frame</button>' +
+    '<button data-v="next" title="right arrow">+1 frame</button>' +
+    '<button data-v="last">Show the end</button>' +
+    '<label id="vxAudio" class="vxEnd" hidden><input type="checkbox" checked> Linked sound</label></div></div></div></div>' +
+    '<div class="vxFoot vxRow"><span id="vxMsg"></span><button class="vxEnd" data-v="close">Cancel</button>' +
+    '<button id="vxApply" data-v="apply" disabled>' + (slip ? 'Apply' : 'Fill the gap') + '</button></div>';
+  (document.fullscreenElement || document.body).append(box);
+  const q = sel => box.querySelector(sel);
+  const ecran = q('#vxScreen'), rail = q('#vxRail'), outils = q('#vxTools'),
+    appliquer = q('#vxApply'), msg = q('#vxMsg'), liste = q('#vxList'),
+    cherche = q('#vxSearch'), lie = q('#vxAudio input'), jouer = q('[data-v="play"]');
+  let film = null, media = null, start = 0, min = 0, max = 0, total = 0, raf = 0, tire = null;
+  const ecoute = new AbortController();
+  function lacher() {
+    cancelAnimationFrame(raf);
+    if (media) { media.pause(); media.removeAttribute('src'); media.load(); }
+    media = null; ecran.replaceChildren(); jouer.textContent = '▶ Loop';
+  }
+  function fermer() { ecoute.abort(); lacher(); box.close(); box.remove(); }
+  function refuser(t) { appliquer.disabled = true; msg.textContent = t; }
+  function arreter() { cancelAnimationFrame(raf); if (media) media.pause(); jouer.textContent = '▶ Loop'; }
+  const dernier = () => Math.max(start, start + longueur - (slip ? vAbs(clip) : 1) / fps);
+  const aiguille = t => { q('#vxNeedle').style.left = (100 * t / total) + '%'; };
+  function placer(t, fin_) {
+    arreter();
+    start = Math.max(min, Math.min(max, t));
+    const vu = fin_ ? dernier() : start;
+    if (media) media.currentTime = vu;
+    aiguille(vu);
+    q('#vxBand').style.left = 100 * start / total + '%';
+    q('#vxBand').style.width = Math.min(100, 100 * longueur / total) + '%';
+    q('#vxIn').textContent = 'IN ' + tc(start);
+    q('#vxOut').textContent = 'OUT ' + tc(start + longueur);
+    q('#vxTotal').textContent = 'rush ' + tc(total);
+  }
+  function boucler() {
+    if (!media || media.paused) return;
+    if (media.currentTime >= start + longueur) media.currentTime = start;
+    aiguille(media.currentTime);
+    raf = requestAnimationFrame(boucler);
+  }
+  function basculer() {
+    if (!media || outils.hidden) return;
+    if (!media.paused) return arreter();
+    if (media.currentTime < start || media.currentTime >= dernier()) media.currentTime = start;
+    const v = media;
+    v.play().catch(() => { if (media === v) msg.textContent = 'playback not available'; });
+  }
+  function choisir(f) {
+    lacher(); film = f; outils.hidden = true; appliquer.disabled = true;
+    q('#vxName').textContent = f.nom;
+    for (const b of liste.children) if (b.dataset) b.setAttribute('aria-pressed', String(b.dataset.rush === String(f.id)));
+    q('#vxAudio').hidden = slip || son || !f.a || !!f.image;
+    if (f.image) {
+      const img = new Image();
+      img.onload = () => { if (film === f) appliquer.disabled = false; };
+      img.onerror = () => { if (film === f) refuser('image not available'); };
+      ecran.append(img); img.src = urlMedia(f);
+      start = 0; msg.textContent = 'still image · it takes the length of the gap';
+      return;
+    }
+    msg.textContent = 'loading…';
+    if (son || f.son_seul) ecran.append('♫');
+    const v = document.createElement(f.son_seul ? 'audio' : 'video');
+    media = v; v.preload = 'auto'; v.playsInline = true;
+    reglerApercu(v);
+    v.onloadedmetadata = () => {
+      if (v !== media) return;
+      total = Math.min(f.s, Number.isFinite(v.duration) ? v.duration : f.s);
+      min = 0;
+      max = total - longueur;
+      if (slip) { min = Math.max(0, clip.e + info.min); max = clip.e + info.max; }
+      else if (max < -0.05) return refuser('this rush is too short for the gap');
+      max = Math.max(min, max);
+      outils.hidden = false; appliquer.disabled = false;
+      const marque = SRC_MARQUES.get(f.id);
+      placer(slip ? clip.e : Math.round((marque && marque.e || 0) * fps) / fps);
+      msg.textContent = max - min < 1e-6 ? 'the extract uses the whole rush'
+        : 'drag the orange part · ← → 1 frame · Shift: 5';
+    };
+    v.onplay = () => { if (media === v) { jouer.textContent = '❚❚ Pause'; cancelAnimationFrame(raf); boucler(); } };
+    v.onended = () => { if (media === v) { v.currentTime = start; basculer(); } };
+    v.onerror = () => { if (media === v) { arreter(); refuser('this file cannot be read · pick another one'); } };
+    ecran.append(v); v.src = urlMedia(f);
+  }
+  function lister() {
+    const mot = cherche.value.toLowerCase().trim();
+    const tous = FILMS.filter(f => !f.absent && (son ? f.son_seul || f.a : !f.son_seul) &&
+      [f.nom, f.pj, f.rel].join(' ').toLowerCase().includes(mot));
+    liste.replaceChildren();
+    for (const f of tous.slice(0, 300)) {
+      const b = document.createElement('button');
+      b.dataset.rush = f.id; b.title = [f.pj, f.rel || f.nom].filter(Boolean).join(' / ');
+      b.disabled = !f.image && !(f.s >= longueur - 0.05);
+      b.setAttribute('aria-pressed', String(!!film && film.id === f.id));
+      if (f.son_seul) {
+        const n = document.createElement('span'); n.className = 'sound'; n.textContent = '♫'; b.append(n);
+      } else {
+        const img = new Image(); img.loading = 'lazy'; img.alt = ''; img.src = urlPoster(f); b.append(img);
+      }
+      const t = document.createElement('span'), nom = document.createElement('b'), d = document.createElement('small');
+      t.className = 'txt'; nom.textContent = f.nom;
+      d.textContent = (f.image ? 'image' : tc(f.s || 0)) + (b.disabled ? ' · too short' : ' · ' + (f.pj || ''));
+      t.append(nom, d); b.append(t); b.onclick = () => choisir(f); liste.append(b);
+    }
+    if (!tous.length) liste.textContent = mot ? 'no result' : 'no usable rush in the open projects';
+    else if (tous.length > 300) msg.textContent = '300 of ' + tous.length + ' shown · type to narrow down';
+  }
+  function valider() {
+    if (!film || appliquer.disabled) return;
+    if (session !== CLIPS || etat !== instantane()) return refuser('the sequence has changed · close and start again');
+    if (slip) { const d = start - clip.e; fermer(); vdSlipApply(clip, d); return; }
+    const c = nouveauClip(film.id, id, gap.left);
+    c.e = start; c.o = start + longueur;
+    const avecSon = !son && !film.image && film.a && lie.checked;
+    memoriser();
+    CLIPS.push(c);
+    clipsSel = new Set([c.uid]);
+    if (avecSon) {
+      const a = nouveauClip(film.id, id, gap.left);
+      a.e = c.e; a.o = c.o;
+      a.piste = pisteLibre('a', a.t0, fin(a)).id;
+      a.lien = c.lien = lienLibre();
+      CLIPS.push(a); clipsSel.add(a.uid);
+    }
+    fermer();
+    rendreTimeline(); resynchroniser(true);
+    dire('gap filled with ' + film.nom);
+  }
+  box.addEventListener('click', e => {
+    const a = e.target.closest('[data-v]')?.dataset.v;
+    if (a === 'close') fermer();
+    else if (a === 'apply') valider();
+    else if (a === 'play') basculer();
+    else if (a === 'prev') placer(start - 1 / fps);
+    else if (a === 'next') placer(start + 1 / fps);
+    else if (a === 'last') placer(start, true);
+  });
+  ecran.onclick = basculer;
+  cherche.oninput = lister;
+  box.addEventListener('cancel', e => { e.preventDefault(); fermer(); });
+  rail.onpointerdown = e => {
+    if (e.button !== 0) return;
+    e.preventDefault(); rail.setPointerCapture(e.pointerId);
+    const r = rail.getBoundingClientRect();
+    const surBande = !!e.target.closest('#vxBand');
+    tire = {r, p: e.pointerId, ecart: surBande ? (e.clientX - r.left) * total / r.width - start : longueur / 2};
+    if (!surBande) rail.onpointermove(e);
+  };
+  rail.onpointermove = e => {
+    if (!tire || tire.p !== e.pointerId) return;
+    placer(Math.round(((e.clientX - tire.r.left) * total / tire.r.width - tire.ecart) * fps) / fps);
+  };
+  rail.onlostpointercapture = () => { tire = null; };
+  // Tant que la boite est ouverte, les raccourcis du montage se taisent.
+  addEventListener('keydown', e => {
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') { e.preventDefault(); fermer(); return; }
+    if (e.target === cherche || e.ctrlKey || e.metaKey || e.altKey || outils.hidden) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      placer(start + (e.shiftKey ? 5 : 1) * (e.key === 'ArrowLeft' ? -1 : 1) / fps);
+    } else if (e.code === 'Space') { e.preventDefault(); basculer(); }
+  }, {capture: true, signal: ecoute.signal});
+  addEventListener('keyup', e => e.stopImmediatePropagation(), {capture: true, signal: ecoute.signal});
+  box.showModal();
+  if (slip) choisir(PAR_ID[clip.film]);
+  else { lister(); cherche.focus(); }
+}
+
+// Les vides entre deux blocs d une meme piste. Un recouvrement ou un plan
+// contenu dans un autre ne fait jamais un faux vide. Aucun bloc fictif.
+function vdGap(id, t) {
+  const list = clipsDe(id);
+  const left = Math.max(0, ...list.filter(x => fin(x) <= t).map(fin));
+  const right = Math.min(...list.filter(x => x.t0 >= t).map(x => x.t0));
+  return Number.isFinite(right) && right > left + .00001 && !list.some(x => x.t0 < t && fin(x) > t)
+    ? {left, right} : null;
+}
+function vdDrawGaps() {
+  if (!vdPret) return;
+  const byTrack = new Map();
+  if (vdOn('#vdGaps')) for (const c of CLIPS) {
+    if (!byTrack.has(c.piste)) byTrack.set(c.piste, []);
+    byTrack.get(c.piste).push({start: c.t0, end: fin(c)});
+  }
+  for (const layer of $$('#lanes .vdGaps')) {
+    const list = byTrack.get(layer.parentElement.dataset.piste) || [];
+    list.sort((a, b) => a.start - b.start);
+    let end = null, count = 0;
+    for (const x of list) {
+      if (end !== null && x.start > end + .00001) {
+        const seconds = x.start - end, w = seconds * PPS;
+        const frames = Math.round(seconds * (PROJET.fps || 25));
+        const label = unite === 'img' ? (frames ? frames + ' fr' : '< 1 fr')
+          : seconds < .005 ? '< 0.01 s' : String(+seconds.toFixed(2)) + ' s';
+        let gap = layer.children[count++];
+        if (!gap) { gap = document.createElement('span'); gap.className = 'vdGap'; layer.append(gap); }
+        gap.style.left = end * PPS + 'px';
+        gap.style.width = w + 'px';
+        const text = w >= label.length * 7 + 6 ? label : '';
+        if (gap.textContent !== text) gap.textContent = text;
+      }
+      end = Math.max(end ?? x.end, x.end);
+    }
+    while (layer.children.length > count) layer.lastElementChild.remove();
+  }
+}
+// Pendant un glissement, les vides dessines seraient faux : on les cache.
+$('#lanes').addEventListener('pointerdown', e => {
+  if (e.button !== 0 || !e.target.closest('.clip')) return;
+  const lanes = $('#lanes');
+  lanes.classList.add('vdDragging');
+  const end = () => {
+    lanes.classList.remove('vdDragging');
+    removeEventListener('pointerup', end, true);
+    removeEventListener('pointercancel', end, true);
+    vdDrawGaps();
+  };
+  addEventListener('pointerup', end, true);
+  addEventListener('pointercancel', end, true);
+}, true);
+
+vdPret = true;
+
+// Decaler la suite d une piste (et les partenaires lies). Pas de coupe
+// implicite, pas de marqueur deplace ; refus net si une piste est verrouillee
+// ou si le decalage creerait un recouvrement.
+function vdShift(id, at, delta, skip = new Set()) {
+  const moves = new Map();
+  if (verrouillee(id)) return {error: 'track ' + id + ' is locked · nothing changed'};
+  const links = new Set();
+  for (const c of clipsDe(id)) {
+    if (skip.has(c) || fin(c) <= at + .00001) continue;
+    if (c.t0 < at - .00001) return {error: 'a block crosses the join · put the playhead on a cut'};
+    if (c.lien) links.add(c.lien);
+    moves.set(c, null);
+  }
+  const stationary = new Map();
+  for (const x of CLIPS) {
+    if (moves.has(x) || (x.lien && links.has(x.lien))) {
+      if (verrouillee(x.piste)) return {error: 'track ' + x.piste + ' is locked · nothing changed'};
+      if (x.t0 + delta < -.00001) return {error: 'shift would go before the start'};
+      moves.set(x, {t0: Math.max(0, x.t0 + delta)});
+    } else if (!skip.has(x)) {
+      if (!stationary.has(x.piste)) stationary.set(x.piste, []);
+      stationary.get(x.piste).push(x);
+    }
+  }
+  for (const [x, v] of moves) for (const y of stationary.get(x.piste) || []) {
+    if (x.piste === id && delta >= 0) continue;
+    if (v.t0 < fin(y) - .00001 && v.t0 + dur(x) > y.t0 + .00001 &&
+        (fin(x) <= y.t0 + .00001 || x.t0 >= fin(y) - .00001))
+      return {error: 'the join would overlap a block on ' + y.piste};
+  }
+  return {moves};
+}
+function vdCommit(plan) {
+  if (!plan || plan.error) { if (plan?.error) dire(plan.error, true); return false; }
+  const affected = new Set([...plan.moves.keys(), ...(plan.remove || [])]);
+  const links = new Set([...affected].map(c => c.lien).filter(Boolean));
+  const locked = CLIPS.find(x => (affected.has(x) || links.has(x.lien)) && verrouillee(x.piste));
+  if (locked) { direVerrou(locked.piste); return false; }
+  if (!plan.remove && ![...plan.moves].some(([c, x]) => Object.keys(x).some(k => c[k] !== x[k]))) return false;
+  memoriser();
+  for (const [c, change] of plan.moves) Object.assign(c, change);
+  if (plan.remove) { CLIPS = CLIPS.filter(c => !plan.remove.has(c)); clipsSel.clear(); }
+  rendreTimeline(); resynchroniser(true);
+  if (plan.label) dire(plan.label);
+  return true;
+}
+function vdDelete() {
+  const selected = CLIPS.filter(c => clipsSel.has(c.uid));
+  if (!selected.length) { dire('no block selected'); return; }
+  const c = selected.find(x => piste(x.piste).type === 'v') || selected[0];
+  const remove = new Set(groupeLie(c));
+  if (selected.some(x => !remove.has(x)) || [...remove].some(x =>
+      Math.abs(x.t0 - c.t0) > .00001 || Math.abs(fin(x) - fin(c)) > .00001))
+    return dire('pick one block and its synchronous sound', true);
+  if (clipsDe(c.piste).some(x => !remove.has(x) && fin(x) > c.t0 + .00001 && x.t0 < fin(c) - .00001))
+    return dire('overlapping blocks · the join is ambiguous', true);
+  vdCommit({...vdShift(c.piste, fin(c), -dur(c), remove), remove,
+    label: 'deleted with the gap closed · ' + tc(dur(c))});
+}
 
 $('#bBoucle').onclick = () => {
   boucleIO = !boucleIO;
@@ -13056,11 +13684,11 @@ $('#bBoucle').onclick = () => {
 };
 $('#bPlein').onclick = () => {
   const m = $('#moniteur');
-  if (document.fullscreenElement) document.exitFullscreen();
+  if (document.fullscreenElement === m) document.exitFullscreen();
   else m.requestFullscreen().catch(err => dire('fullscreen refused: ' + err.message, true));
 };
 document.addEventListener('fullscreenchange', () => {
-  $('#bPlein').classList.toggle('on', !!document.fullscreenElement);
+  $('#bPlein').classList.toggle('on', document.fullscreenElement === $('#moniteur'));
 });
 
 function boucle() {
@@ -13693,6 +14321,14 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (ctrl) return;
+  // Outil Y : gauche / droite glissent l extrait des blocs choisis.
+  if (outil === 'Y' && clipsSel.size && !e.altKey && !ED_CLES &&
+      (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
+      (document.body.classList.contains('edit') || SOURIS_TL)) {
+    e.preventDefault();
+    vdSlipPas((e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 5 : 1));
+    return;
+  }
   // Mode Rushes : les fleches vont de rush en rush dans la grille — gauche /
   // droite le voisin, haut / bas la rangee — et un rush agrandi passe au
   // suivant sans se refermer (David, 20/10). Le montage garde ses fleches.
@@ -13711,18 +14347,26 @@ document.addEventListener('keydown', e => {
   if (k === 'v') { setOutil('V'); return; }
   if (k === 'c') { setOutil('C'); return; }
   if (k === 'a') { setOutil('A'); return; }
+  if (k === 'y') { setOutil(outil === 'Y' ? 'V' : 'Y'); return; }
   if (k === 'i') { poserIn(); return; }
   if (k === 'o') { poserOut(); return; }
   if (k === 'm') { poserMarqueur(); return; }
   if (e.key === 'Delete' || e.key === 'Backspace') {
-    e.preventDefault(); retirerSelection(); return;
+    e.preventDefault();
+    if (e.shiftKey && e.key === 'Delete') vdDelete();
+    else retirerSelection();
+    return;
   }
   if (e.key === 'Home') { pause(); tLect = 0; majTete(); resynchroniser(true); return; }
   if (e.key === 'ArrowUp') { e.preventDefault(); allerAuTemps(plagePrecedente()); return; }
   if (e.key === 'ArrowDown') { e.preventDefault(); allerAuTemps(plageSuivante()); return; }
   if (k === 'l') { $('#bBoucle').click(); return; }
   if (k === 'u') { $('#bUnite').click(); return; }
-  if (k === 'f') { $('#bPlein').click(); return; }
+  if (k === 'f' && !e.altKey) {
+    if (!e.repeat) (e.shiftKey && document.body.classList.contains('edit')
+      ? $('#vdFull') : $('#bPlein')).click();
+    return;
+  }
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
     const pas = e.shiftKey ? 1 : 1 / (PROJET.fps || 24);
